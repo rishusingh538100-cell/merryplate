@@ -1,0 +1,21 @@
+const assert=require('node:assert/strict'),M=require('../dist/engine.js');
+const d=M.sample(), r=M.plan(d);
+assert.equal(r.items.length,5);assert.ok(r.net>0);
+assert.equal(d.inventory.length+d.recipes.length+d.sales.length,30,'default competition dataset must stay within 30 total rows');
+const second=require('../examples/second-cafe.json');
+assert.ok(second.inventory.length+second.recipes.length+second.sales.length<=30,'alternate competition dataset must stay within 30 total rows');
+assert.equal(M.plan(second,{festival:'Diwali'}).items.length,5);
+assert.ok(r.stock.every(x=>x.remaining>=-1e-6));
+assert.ok(r.impacts.every(x=>x.lost<=x.baseline && x.after===x.baseline-x.lost));
+assert.equal(Math.round((r.gross-r.lostProfit)*100),Math.round(r.net*100));
+for(const c of r.items){assert.ok(Math.abs(c.margin-(c.price-c.cost)/c.price*100)<.11);assert.ok(Object.keys(c.ingredients).every(n=>d.inventory.some(i=>i.name===n)));}
+for(const t of ['inventory','recipes','sales'])assert.deepEqual(M.importCsv(t,M.toCsv(t,d[t])),d[t]);
+const expensive=M.sample();expensive.inventory.find(x=>x.name==='Espresso').cost=2;const e=M.plan(expensive);assert.notDeepEqual(e.items,r.items);
+const low=M.sample();low.inventory.find(x=>x.name==='Milk').stock=30;const l=M.plan(low);assert.ok(l.stock.every(x=>x.remaining>=-1e-6));assert.ok(l.items.every(x=>x.units>0));
+const price=M.plan(d,r.opts,r.selected.map((c,i)=>i?c:{...c,price:c.price*1.5}));assert.notEqual(price.net,r.net);assert.notEqual(price.units,r.units);assert.equal(price.items.find(x=>x.name===r.selected[0].name).price,r.selected[0].price*1.5);
+const cautious=M.plan(d,{intensity:25,switchRate:70}),optimistic=M.plan(d,{intensity:65,switchRate:30});assert.ok(cautious.net<optimistic.net);
+const newCafe=M.sample();newCafe.recipes.forEach(x=>{x.name='Café '+x.name});newCafe.sales.forEach(x=>{x.name='Café '+x.name});newCafe.inventory.find(x=>x.name==='Mint').stock=0;
+const n=M.plan(newCafe,{festival:'Diwali'});assert.equal(n.items.length,5);assert.ok(n.items.every(c=>!Object.hasOwn(c.ingredients,'Mint')));
+assert.throws(()=>M.validate({...d,sales:[]}),/datasets/);assert.throws(()=>M.validate({...d,inventory:[...d.inventory,d.inventory[0]]}),/Duplicate/);
+const bad=M.sample();bad.recipes[0].ingredients.Unstocked=22;assert.throws(()=>M.validate(bad),/Unknown ingredient/);
+console.log('PASS: sample, input round-trip, forecast, stock, upload validation, price sensitivity, unseen data and scenarios.');console.log('Sample net profit:',r.net,'five specials:',r.items.map(x=>x.name).join(', '));
