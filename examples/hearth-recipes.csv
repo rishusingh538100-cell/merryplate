@@ -1,0 +1,6 @@
+name,category,price,ingredients
+"Cappuccino","Coffee","155","Espresso:40|Milk:140|Sugar:8"
+"Mocha","Coffee","185","Espresso:40|Milk:130|Chocolate:20|Sugar:8"
+"Brownie","Bakery","150","Flour:45|Chocolate:30|Butter:20|Egg:30|Sugar:20"
+"Masala chai","Other drinks","100","Black tea:6|Milk:100|Water:70|Ginger:3|Sugar:10"
+"Cold coffee","Coffee","170","Espresso:35|Milk:150|Sugar:12|Cream:10"

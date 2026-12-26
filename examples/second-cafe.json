@@ -1,0 +1,213 @@
+{
+  "inventory": [
+    {
+      "name": "Assam tea",
+      "unit": "g",
+      "cost": 0.48,
+      "stock": 600,
+      "role": "tea"
+    },
+    {
+      "name": "Oat milk",
+      "unit": "ml",
+      "cost": 0.14,
+      "stock": 32000,
+      "role": "milk"
+    },
+    {
+      "name": "Filtered water",
+      "unit": "ml",
+      "cost": 0.002,
+      "stock": 40000,
+      "role": "water"
+    },
+    {
+      "name": "Jaggery",
+      "unit": "g",
+      "cost": 0.1,
+      "stock": 5000,
+      "role": "sweetener"
+    },
+    {
+      "name": "Cardamom",
+      "unit": "g",
+      "cost": 2.1,
+      "stock": 600,
+      "role": "spice"
+    },
+    {
+      "name": "Rose syrup",
+      "unit": "ml",
+      "cost": 0.58,
+      "stock": 1200,
+      "role": "aroma"
+    },
+    {
+      "name": "Dates",
+      "unit": "g",
+      "cost": 0.35,
+      "stock": 4000,
+      "role": "fruit"
+    },
+    {
+      "name": "Almond",
+      "unit": "g",
+      "cost": 1.1,
+      "stock": 1800,
+      "role": "nut"
+    },
+    {
+      "name": "Cocoa",
+      "unit": "g",
+      "cost": 0.75,
+      "stock": 2200,
+      "role": "chocolate"
+    },
+    {
+      "name": "Wheat flour",
+      "unit": "g",
+      "cost": 0.08,
+      "stock": 6500,
+      "role": "flour"
+    },
+    {
+      "name": "Plant butter",
+      "unit": "g",
+      "cost": 0.52,
+      "stock": 4000,
+      "role": "butter"
+    },
+    {
+      "name": "Baking powder",
+      "unit": "g",
+      "cost": 0.3,
+      "stock": 400,
+      "role": "leavening"
+    },
+    {
+      "name": "Coconut cream",
+      "unit": "ml",
+      "cost": 0.38,
+      "stock": 4600,
+      "role": "cream"
+    },
+    {
+      "name": "Fresh mango",
+      "unit": "g",
+      "cost": 0.22,
+      "stock": 5000,
+      "role": "fruit"
+    }
+  ],
+  "recipes": [
+    {
+      "name": "Oat chai",
+      "category": "Tea",
+      "price": 120,
+      "ingredients": {
+        "Assam tea": 6,
+        "Oat milk": 120,
+        "Filtered water": 70,
+        "Jaggery": 12
+      }
+    },
+    {
+      "name": "Date loaf",
+      "category": "Bakery",
+      "price": 160,
+      "ingredients": {
+        "Wheat flour": 60,
+        "Dates": 25,
+        "Plant butter": 16,
+        "Jaggery": 8,
+        "Baking powder": 2,
+        "Oat milk": 35
+      }
+    },
+    {
+      "name": "Mango cooler",
+      "category": "Coolers",
+      "price": 155,
+      "ingredients": {
+        "Fresh mango": 80,
+        "Filtered water": 110,
+        "Jaggery": 8
+      }
+    },
+    {
+      "name": "Almond biscuit",
+      "category": "Bakery",
+      "price": 110,
+      "ingredients": {
+        "Wheat flour": 35,
+        "Almond": 12,
+        "Plant butter": 15,
+        "Jaggery": 10,
+        "Baking powder": 1
+      }
+    },
+    {
+      "name": "Coconut drink",
+      "category": "Coolers",
+      "price": 145,
+      "ingredients": {
+        "Coconut cream": 40,
+        "Oat milk": 100,
+        "Filtered water": 50,
+        "Jaggery": 10
+      }
+    }
+  ],
+  "sales": [
+    {
+      "name": "Oat chai",
+      "period": "2026-10",
+      "units": 128
+    },
+    {
+      "name": "Oat chai",
+      "period": "2026-11",
+      "units": 136
+    },
+    {
+      "name": "Date loaf",
+      "period": "2026-10",
+      "units": 145
+    },
+    {
+      "name": "Date loaf",
+      "period": "2026-11",
+      "units": 154
+    },
+    {
+      "name": "Mango cooler",
+      "period": "2026-10",
+      "units": 179
+    },
+    {
+      "name": "Mango cooler",
+      "period": "2026-11",
+      "units": 190
+    },
+    {
+      "name": "Almond biscuit",
+      "period": "2026-10",
+      "units": 196
+    },
+    {
+      "name": "Almond biscuit",
+      "period": "2026-11",
+      "units": 208
+    },
+    {
+      "name": "Coconut drink",
+      "period": "2026-10",
+      "units": 213
+    },
+    {
+      "name": "Coconut drink",
+      "period": "2026-11",
+      "units": 226
+    }
+  ]
+}

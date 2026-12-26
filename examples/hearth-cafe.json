@@ -1,0 +1,219 @@
+{
+  "inventory": [
+    {
+      "name": "Espresso",
+      "unit": "ml",
+      "cost": 0.8,
+      "stock": 18000,
+      "role": "coffee"
+    },
+    {
+      "name": "Milk",
+      "unit": "ml",
+      "cost": 0.065,
+      "stock": 34000,
+      "role": "milk"
+    },
+    {
+      "name": "Chocolate",
+      "unit": "g",
+      "cost": 0.65,
+      "stock": 4800,
+      "role": "chocolate"
+    },
+    {
+      "name": "Cream",
+      "unit": "ml",
+      "cost": 0.28,
+      "stock": 7000,
+      "role": "cream"
+    },
+    {
+      "name": "Ginger",
+      "unit": "g",
+      "cost": 0.7,
+      "stock": 1100,
+      "role": "spice"
+    },
+    {
+      "name": "Pistachio",
+      "unit": "g",
+      "cost": 1.25,
+      "stock": 2500,
+      "role": "nut"
+    },
+    {
+      "name": "Mint",
+      "unit": "g",
+      "cost": 0.5,
+      "stock": 900,
+      "role": "mint"
+    },
+    {
+      "name": "Flour",
+      "unit": "g",
+      "cost": 0.06,
+      "stock": 18000,
+      "role": "flour"
+    },
+    {
+      "name": "Butter",
+      "unit": "g",
+      "cost": 0.55,
+      "stock": 7000,
+      "role": "butter"
+    },
+    {
+      "name": "Sugar",
+      "unit": "g",
+      "cost": 0.055,
+      "stock": 9000,
+      "role": "sweetener"
+    },
+    {
+      "name": "Egg",
+      "unit": "g",
+      "cost": 0.21,
+      "stock": 8000,
+      "role": "egg"
+    },
+    {
+      "name": "Black tea",
+      "unit": "g",
+      "cost": 0.6,
+      "stock": 1200,
+      "role": "tea"
+    },
+    {
+      "name": "Water",
+      "unit": "ml",
+      "cost": 0.005,
+      "stock": 28000,
+      "role": "water"
+    },
+    {
+      "name": "Gingerbread cookie",
+      "unit": "g",
+      "cost": 0.55,
+      "stock": 1800,
+      "role": "cookie"
+    },
+    {
+      "name": "Vanilla",
+      "unit": "ml",
+      "cost": 1.5,
+      "stock": 500,
+      "role": "aroma"
+    }
+  ],
+  "recipes": [
+    {
+      "name": "Cappuccino",
+      "category": "Coffee",
+      "price": 155,
+      "ingredients": {
+        "Espresso": 40,
+        "Milk": 140,
+        "Sugar": 8
+      }
+    },
+    {
+      "name": "Mocha",
+      "category": "Coffee",
+      "price": 185,
+      "ingredients": {
+        "Espresso": 40,
+        "Milk": 130,
+        "Chocolate": 20,
+        "Sugar": 8
+      }
+    },
+    {
+      "name": "Brownie",
+      "category": "Bakery",
+      "price": 150,
+      "ingredients": {
+        "Flour": 45,
+        "Chocolate": 30,
+        "Butter": 20,
+        "Egg": 30,
+        "Sugar": 20
+      }
+    },
+    {
+      "name": "Masala chai",
+      "category": "Other drinks",
+      "price": 100,
+      "ingredients": {
+        "Black tea": 6,
+        "Milk": 100,
+        "Water": 70,
+        "Ginger": 3,
+        "Sugar": 10
+      }
+    },
+    {
+      "name": "Cold coffee",
+      "category": "Coffee",
+      "price": 170,
+      "ingredients": {
+        "Espresso": 35,
+        "Milk": 150,
+        "Sugar": 12,
+        "Cream": 10
+      }
+    }
+  ],
+  "sales": [
+    {
+      "name": "Cappuccino",
+      "period": "2026-10",
+      "units": 360
+    },
+    {
+      "name": "Cappuccino",
+      "period": "2026-11",
+      "units": 400
+    },
+    {
+      "name": "Mocha",
+      "period": "2026-10",
+      "units": 205
+    },
+    {
+      "name": "Mocha",
+      "period": "2026-11",
+      "units": 240
+    },
+    {
+      "name": "Brownie",
+      "period": "2026-10",
+      "units": 205
+    },
+    {
+      "name": "Brownie",
+      "period": "2026-11",
+      "units": 232
+    },
+    {
+      "name": "Masala chai",
+      "period": "2026-10",
+      "units": 270
+    },
+    {
+      "name": "Masala chai",
+      "period": "2026-11",
+      "units": 310
+    },
+    {
+      "name": "Cold coffee",
+      "period": "2026-10",
+      "units": 190
+    },
+    {
+      "name": "Cold coffee",
+      "period": "2026-11",
+      "units": 175
+    }
+  ]
+}
