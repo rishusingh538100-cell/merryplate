@@ -1,0 +1,3 @@
+MerryPlate helps café owners turn existing ingredient stock, recipe costs and historical sales into five profitable festive menu specials.
+Try Owner demo, import your café’s fictional data or use the 30-row sample, then generate a menu to compare cost-based prices, gross margins, shared stock and predicted regular-item sales losses.
+The optimizer ranks options by incremental gross profit, with optional two-stage Claude recipe generation and auditing.

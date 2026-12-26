@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+node_modules/
+.DS_Store
+.local/
+qa-results/
+
+# Local tool metadata and generated preview worker
+.openai/
+dist/server/

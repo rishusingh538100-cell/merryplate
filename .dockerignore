@@ -1,0 +1,14 @@
+.git
+.local
+.env
+.env.*
+!.env.example
+node_modules
+dist/server
+qa-results
+.openai
+tests
+examples
+*.zip
+*.mp4
+.DS_Store
