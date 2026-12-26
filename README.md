@@ -1,6 +1,8 @@
 # MerryPlate
 
-**Seasonal café planning with measurable gross profit.** MerryPlate creates a limited festive menu with existing ingredients, derives recipe costs and suggested prices, and estimates sales cannibalization. Version 2 adds authenticated private café workspaces and server-enforced role-based permissions, with fictional sample datasets and an optional two-step Claude recipe agent.
+**Seasonal café planning with measurable gross profit.**
+
+**Live competition demo:** [merryplate.vercel.app](https://merryplate.vercel.app/) — choose Owner demo or Viewer demo; no account or paid key is needed for the local optimization workflow. MerryPlate creates a limited festive menu with existing ingredients, derives recipe costs and suggested prices, and estimates sales cannibalization. Version 2 adds authenticated private café workspaces and server-enforced role-based permissions, with fictional sample datasets and an optional two-step Claude recipe agent.
 
 ## Version 2.1: Santa workshop design
 
@@ -10,7 +12,7 @@
 
 ## Try it
 
-- Requires Node.js 20+; there are no external dependencies. From the project directory, run `npm start` and open http://127.0.0.1:4173. Authentication requires the local server; opening `dist/index.html` directly shows the sign-in design and startup instructions only.
+- Requires Node.js 20+; the local planner and Node server are dependency-free. The optional Vercel deployment adapter uses `@vercel/blob`. From the project directory, run `npm start` and open http://127.0.0.1:4173. Authentication requires the local server; opening `dist/index.html` directly shows the sign-in design and startup instructions only.
 - Choose **Owner demo** to try the complete planner without a password, or **Viewer demo** to check read-only permissions. Demo workspaces use separate fictional data, expire after two hours, and cannot add teammates.
 - Select **Create an account** for a permanent owner workspace, and open **Team & access** to create a manager or viewer sign-in. Sign out and sign in using the new member's own credentials to verify shared data and access restrictions.
 - Start from the sample dashboard, select **Café data** to edit or import data, and click **Apply & regenerate**.
@@ -70,7 +72,7 @@ The suite checks five-item recommendations, CSV round-tripping, unknown ingredie
 
 ### Real browser verification
 
-The optional `npm run test:browser` suite uses Chromium via Playwright and the running local server on port 4173. It creates fictional owner, manager, and viewer accounts, so only run it against a disposable test database. Set `PLAYWRIGHT_MODULE` to the path of an independently installed Playwright package. Set `QA_RESULTS` to an output directory if you want screenshots, downloadable reports, a customer-menu PDF and the machine-readable results outside the project. The production application still has no npm dependencies.
+The optional `npm run test:browser` suite uses Chromium via Playwright and the running local server on port 4173. It creates fictional owner, manager, and viewer accounts, so only run it against a disposable test database. Set `PLAYWRIGHT_MODULE` to the path of an independently installed Playwright package. Set `QA_RESULTS` to an output directory if you want screenshots, downloadable reports, a customer-menu PDF and the machine-readable results outside the project. The local Node server and planner have no npm dependencies. The Vercel deployment adapter has one direct dependency, `@vercel/blob`.
 
 Pre-release testing of the earlier 2.0.1 dataset on December 26, 2026 used a temporary Vercel sandbox (Node.js 24.22.3) with a real localhost HTTP server and Chromium. All six automated suites, the live HTTP smoke test and all nine real-browser workflow groups passed, with zero uncaught browser JavaScript errors. A live paid Claude request was not made: the missing-key fallback and mock provider tests passed. The temporary sandbox and snapshot were deleted after QA. A later private sandbox verified the 2.2.0 competition-sized samples and recorded the complete real browser demo with both datasets: 60.000 seconds, 1.44 MB, H.264 MP4, no browser exceptions. That sandbox and its snapshot were also removed.
 
@@ -81,7 +83,15 @@ Run the optional paid test only with an authorized key using `npm run test:claud
 
 ## Deployment
 
-The full application must use its authenticated Node server. Set `HOST=0.0.0.0`, `PORT`, `PUBLIC_ORIGIN=https://your-domain.example` and a durable, private `MERRYPLATE_DB` path when deploying behind an HTTPS reverse proxy. Do not publish `.local/`. The optional static Sites Worker build is a presentation artifact only: its API routes deliberately return 503 until a persistent authenticated backend is configured. The old unauthenticated serverless Claude endpoint is also disabled. No live deployment has been performed.
+The full application must use its authenticated Node server. Set `HOST=0.0.0.0`, `PORT`, `PUBLIC_ORIGIN=https://your-domain.example` and a durable, private `MERRYPLATE_DB` path when deploying behind an HTTPS reverse proxy. Do not publish `.local/`. The optional static Sites Worker build is a presentation artifact only: its API routes deliberately return 503 until a persistent authenticated backend is configured. The Vercel deployment routes all API requests through the same authenticated API, including `/api/claude`; no shared provider key is configured.
+
+### Live Vercel competition deployment
+
+The production demo is available at [https://merryplate.vercel.app/](https://merryplate.vercel.app/). The static frontend is served from `dist`, and Vercel functions adapt incoming requests to the existing authenticated Node API. A dedicated **private** Vercel Blob store persists workspaces, salted password hashes and session hashes. The adapter brackets each uncached read with storage metadata requests and uses conditional ETag writes so concurrent updates cannot silently overwrite each other. It retries bounded conflicts and enforces a 5 MiB aggregate competition-store limit. Configure `BLOB_READ_WRITE_TOKEN` automatically by connecting a private Blob store to the Vercel project. Never commit the token or import local account data. The original local file-store and Docker workflow remain unchanged.
+
+Production smoke test on 26 December 2026: HTTPS sign-in screen, Owner demo, five-item menu optimization, editing a recipe price, 15-day scenario generation, verified stock checks, persisted edits after page reload, logout, and a separate read-only Viewer demo all passed. The optional Claude path requires each visitor's authorized Stride key; the hosted smoke test used the no-cost optimizer instead.
+
+This is a small competition deployment, not a production multi-tenant SaaS service. The aggregate JSON store and per-instance rate limiter are designed for limited demo traffic; a production service should use a transactional database, distributed rate limiting, email verification and monitoring. Usage is subject to the hosting plan's quotas. Use fictional café data only.
 
 ### Deployment-ready container (not published)
 

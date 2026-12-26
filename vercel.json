@@ -1,0 +1,20 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "outputDirectory": "dist",
+  "functions": {
+    "api/*.js": {"includeFiles":"dist/engine.js", "maxDuration":120}
+  },
+  "rewrites": [
+    {"source":"/healthz","destination":"/api/backend?mp_route=healthz"},
+    {"source":"/api/:path*","destination":"/api/backend?mp_route=:path*"}
+  ],
+  "headers": [
+    {"source":"/(.*)","headers":[
+      {"key":"X-Content-Type-Options","value":"nosniff"},
+      {"key":"X-Frame-Options","value":"DENY"},
+      {"key":"Referrer-Policy","value":"same-origin"},
+      {"key":"Content-Security-Policy","value":"default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'"}
+    ]}
+  ]
+}

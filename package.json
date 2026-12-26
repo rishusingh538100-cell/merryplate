@@ -4,10 +4,14 @@
   "private": true,
   "scripts": {
     "start": "node server/local.mjs",
-    "test": "node tests/engine.test.cjs && node tests/claude.test.mjs && node tests/auth.test.mjs && node tests/workflow.test.mjs && node tests/ui.test.mjs && node tests/auth-ui.test.mjs",
+    "test": "node tests/engine.test.cjs && node tests/claude.test.mjs && node tests/auth.test.mjs && node tests/workflow.test.mjs && node tests/ui.test.mjs && node tests/auth-ui.test.mjs && npm run test:blob",
     "build:worker": "node server/build-worker.mjs",
     "test:live": "node tests/live.test.mjs",
     "test:browser": "node tests/browser.test.cjs",
-    "test:claude:live": "node tests/claude-live.test.mjs"
+    "test:claude:live": "node tests/claude-live.test.mjs",
+    "test:blob": "node tests/blob-store.test.mjs"
+  },
+  "dependencies": {
+    "@vercel/blob": "latest"
   }
 }
