@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#143d30"><title>MerryPlate · Festive Menu Planner</title><meta name="description" content="Stock-smart festive café menu planning, with real recipe costing and sales impact estimates."><link rel="stylesheet" href="style.css"></head>
+<body>
+<main id="authScreen" class="auth-screen">
+ <section class="auth-visual">
+  <div class="snowfall" aria-hidden="true"></div>
+  <div class="auth-brand"><span class="brandmark">M</span><span>MerryPlate</span></div>
+  <div class="auth-story"><h1>Good food.<br><em>Merry margins.</em></h1><p>Turn the ingredients you already stock into a festive menu that makes money.</p></div>
+ </section>
+ <section class="auth-panel">
+  <div class="auth-content">
+   <div class="mobile-auth-brand"><span class="brandmark">M</span>MerryPlate</div>
+   <h2 id="authHeading">Sign in</h2><p id="authSubtitle" class="muted">Access your café’s private menu plans.</p>
+   <form id="authForm">
+    <div id="signupFields" hidden><div class="field"><label for="fullName">Full name</label><input id="fullName" name="name" autocomplete="name" maxlength="70" placeholder="Alex Morgan"></div><div class="field"><label for="cafeName">Café name</label><input id="cafeName" name="workspace" maxlength="70" placeholder="Hearth Café"></div></div>
+    <div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" maxlength="200" placeholder="you@yourcafe.com" required></div>
+    <div class="field"><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" maxlength="128" placeholder="Your password" required></div>
+    <p id="authError" role="alert" hidden></p>
+    <button class="button primary full-width" id="authSubmit" type="submit">Sign in <span>→</span></button>
+   </form>
+   <p class="auth-switch"><span id="authSwitchLabel">New to MerryPlate?</span> <button class="text-btn" id="authToggle" type="button">Create an account</button></p>
+   <div class="auth-divider"><span></span> Explore with sample data <span></span></div>
+   <div class="demo-buttons"><button class="button ghost" id="demoOwner">Owner demo <span>↗</span></button><button class="button ghost" id="demoViewer">Viewer demo <span>↗</span></button></div>
+   <p class="auth-note">No account needed. Demo workspaces are temporary and isolated.</p>
+   <div id="localNotice" class="callout warn" hidden>Authentication requires the local server. Open Terminal in the project folder, run <code>npm start</code>, and visit <a class="linklike" href="http://127.0.0.1:4173">http://127.0.0.1:4173</a>.</div>
+  </div>
+ </section>
+</main>
+<div class="shell" id="workspaceShell" hidden>
+ <aside class="sidebar">
+  <a class="brand" href="#overview" aria-label="MerryPlate home"><span class="brandmark">M</span><span>MerryPlate</span></a>
+  <div class="workspace"><div class="avatar" id="workspaceAvatar">H</div><div class="workspace-info"><strong id="workspaceName">Hearth Café</strong><span id="workspaceSub">Café workspace</span></div></div>
+  <nav aria-label="Workspace">
+   <button data-page="overview" class="nav active"><span class="nav-icon">▤</span>Overview</button>
+   <button data-page="data" class="nav"><span class="nav-icon">▦</span>Café data<i id="dataBadge"></i></button>
+   <button data-page="menu" class="nav"><span class="nav-icon">♧</span>Festive menu</button>
+   <button data-page="impact" class="nav"><span class="nav-icon">↗</span>Sales impact</button>
+   <button data-page="stock" class="nav"><span class="nav-icon">▧</span>Stock check</button>
+   <button data-page="team" class="nav" id="teamNav" hidden><span class="nav-icon">♙</span>Team & access</button>
+  </nav>
+  <div class="sidebottom">
+   <button class="nav" data-page="method"><span class="nav-icon">◎</span>How it works</button>
+   <button class="nav" id="reset"><span class="nav-icon">↻</span>Reset sample data</button>
+   <div class="account-card"><div class="account-avatar" id="accountAvatar">D</div><div><strong id="accountName">Demo owner</strong><span id="accountRole">Owner</span></div><button id="accountSettings" class="signout" title="Change password" aria-label="Change password">⚙</button><button id="logout" class="signout" title="Sign out" aria-label="Sign out">↪</button></div>
+  </div>
+ </aside>
+ <button class="nav-scrim" id="sidebarBackdrop" aria-label="Close navigation"></button>
+ <div class="main">
+  <header class="topbar"><button id="mobileNav" class="iconbtn" aria-label="Toggle navigation" aria-expanded="false">☰</button><div class="crumb"><strong id="crumb">Overview</strong></div><div class="topactions"><span class="sample-pill"><i></i><span id="datasetLabel">Sample data</span></span><span class="role-pill" id="rolePill">Owner</span><button class="button ghost small" id="export" aria-label="Export plan"><span class="button-icon" aria-hidden="true">↓</span><span class="export-label">Export plan</span></button><button class="button primary small" id="topGenerate">Generate menu <span>↗</span></button></div></header>
+  <main id="content" aria-live="polite"></main>
+ </div>
+</div>
+<dialog id="dialog"><div id="dialogContent"></div></dialog>
+<div id="toast" role="status"></div>
+<script src="engine.js"></script><script src="auth.js"></script><script src="app.js"></script>
+</body></html>
