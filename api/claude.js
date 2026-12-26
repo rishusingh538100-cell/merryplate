@@ -1,3 +1,2 @@
-// The authenticated Node API is the supported backend. A static/serverless deploy
-// must not accidentally expose the provider endpoint without workspace authorization.
-module.exports=(req,res)=>res.status(503).json({error:'Run MerryPlate with its authenticated Node server and persistent workspace store.'});
+// Both the catch-all route and an exact /api/claude route use workspace authorization.
+module.exports=async (req,res)=>(await import('../server/vercel.mjs')).handle(req,res);
