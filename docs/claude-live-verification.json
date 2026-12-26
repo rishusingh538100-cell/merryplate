@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-26",
+  "version": "2.2.1",
+  "environment": "Private nonpersistent Vercel Sandbox; real Node 24 HTTP localhost server; no exposed ports",
+  "provider": "Stride School of Business official Anthropic Messages endpoint with credential broker",
+  "connectionCheck": "passed",
+  "liveResult": {
+    "datasetRows": 29,
+    "model": "claude-haiku-5-5",
+    "stagesCompleted": 2,
+    "auditedCandidates": 7,
+    "selectedClaudeItems": 1,
+    "selectedItems": [
+      {
+        "name": "Festive Cardamom Coconut drink",
+        "source": "Planner",
+        "price": 170,
+        "margin": 79.7
+      },
+      {
+        "name": "Mango Coconut Cooler",
+        "source": "Claude",
+        "price": 170,
+        "margin": 85.1
+      },
+      {
+        "name": "Winter Rose syrup Mango cooler",
+        "source": "Planner",
+        "price": 170,
+        "margin": 88.4
+      },
+      {
+        "name": "Snowfall Dates Almond biscuit",
+        "source": "Planner",
+        "price": 150,
+        "margin": 78.6
+      },
+      {
+        "name": "Festive Coconut cream Oat chai",
+        "source": "Planner",
+        "price": 135,
+        "margin": 78.2
+      }
+    ],
+    "net": 12715.7,
+    "stockVerified": true,
+    "salesLossVerified": true,
+    "savedAndReloaded": true
+  },
+  "processExitCode": 0,
+  "cleanup": {
+    "policyRevoked": true,
+    "stopped": true,
+    "sandboxDeleted": true,
+    "snapshotCreated": false
+  }
+}
